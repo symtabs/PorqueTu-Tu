@@ -15,7 +15,7 @@ let lettersData = [];
 let spineVariants = [];
 
 let START_DATE = new Date(2026, 4, 5, 0, 0, 0);
-
+const END_DATE = new Date("2026-12-17T20:01:00-03:00");
 let currentLetterIndex = 0;
 let currentPhotoIndex = 0;
 
@@ -864,7 +864,7 @@ function calculateElapsedParts(startDate, endDate) {
 function updateLiveCounter() {
     const values = calculateElapsedParts(
         START_DATE,
-        new Date()
+        END_DATE
     );
 
     Object.entries(values).forEach(([unit, value]) => {
@@ -875,6 +875,292 @@ function updateLiveCounter() {
         }
     });
 }
+
+/* =========================================================
+   PLAYER MUSICAL — DEIXE ME IR
+   ========================================================= */
+
+const musicIntro = $("musicIntro");
+const musicPlayer = $("musicPlayer");
+
+const backgroundMusic = $("backgroundMusic");
+
+const musicAccept = $("musicAccept");
+const musicDecline = $("musicDecline");
+
+const musicPlayPause = $("musicPlayPause");
+const musicProgress = $("musicProgress");
+
+const musicCurrentTime = $("musicCurrentTime");
+const musicDuration = $("musicDuration");
+
+const musicVolume = $("musicVolume");
+
+let musicIsSeeking = false;
+let previousVolume = 1;
+
+
+/* FORMATA TEMPO */
+
+function formatMusicTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+}
+
+
+/* ATUALIZA O PLAYER */
+
+function updateMusicPlayer() {
+    if (!backgroundMusic) return;
+
+    const current = backgroundMusic.currentTime;
+    const duration = backgroundMusic.duration;
+
+    if (musicCurrentTime) {
+        musicCurrentTime.textContent = formatMusicTime(current);
+    }
+
+    if (musicDuration) {
+        musicDuration.textContent = formatMusicTime(duration);
+    }
+
+    if (
+        musicProgress &&
+        !musicIsSeeking &&
+        Number.isFinite(duration) &&
+        duration > 0
+    ) {
+        musicProgress.value = (current / duration) * 100;
+    }
+
+    if (musicPlayPause) {
+        musicPlayPause.textContent =
+            backgroundMusic.paused ? "▶" : "Ⅱ";
+
+        musicPlayPause.setAttribute(
+            "aria-label",
+            backgroundMusic.paused
+                ? "Reproduzir música"
+                : "Pausar música"
+        );
+    }
+}
+
+
+/* REPRODUZIR */
+
+async function playBackgroundMusic() {
+    if (!backgroundMusic) return;
+
+    try {
+        await backgroundMusic.play();
+    } catch (error) {
+        console.error("[Player] Não foi possível reproduzir:", error);
+    }
+
+    updateMusicPlayer();
+}
+
+
+/* PAUSAR */
+
+function pauseBackgroundMusic() {
+    if (!backgroundMusic) return;
+
+    backgroundMusic.pause();
+
+    updateMusicPlayer();
+}
+
+
+/* ESCOLHA INICIAL */
+
+function finishMusicIntro(playMusic) {
+    if (!musicIntro || !musicPlayer) return;
+
+    musicIntro.classList.add("hidden");
+    musicPlayer.classList.add("visible");
+
+    if (playMusic) {
+        playBackgroundMusic();
+    } else {
+        pauseBackgroundMusic();
+    }
+}
+
+
+/* BOTÕES DA TELA INICIAL */
+
+if (musicAccept) {
+    musicAccept.addEventListener("click", () => {
+        finishMusicIntro(true);
+    });
+}
+
+if (musicDecline) {
+    musicDecline.addEventListener("click", () => {
+        finishMusicIntro(false);
+    });
+}
+
+
+/* PLAY / PAUSE */
+
+if (musicPlayPause) {
+    musicPlayPause.addEventListener("click", () => {
+        if (backgroundMusic.paused) {
+            playBackgroundMusic();
+        } else {
+            pauseBackgroundMusic();
+        }
+    });
+}
+
+
+/* ATUALIZAÇÃO DA DURAÇÃO */
+
+if (backgroundMusic) {
+    backgroundMusic.addEventListener("loadedmetadata", updateMusicPlayer);
+
+    backgroundMusic.addEventListener("timeupdate", updateMusicPlayer);
+
+    backgroundMusic.addEventListener("play", updateMusicPlayer);
+
+    backgroundMusic.addEventListener("pause", updateMusicPlayer);
+
+    backgroundMusic.addEventListener("ended", updateMusicPlayer);
+
+    backgroundMusic.addEventListener("error", () => {
+        console.error(
+            "[Player] Erro ao carregar data/music.mp3. Verifique o arquivo."
+        );
+    });
+}
+
+
+/* BARRA DE PROGRESSO */
+
+if (musicProgress) {
+    musicProgress.addEventListener("input", () => {
+        musicIsSeeking = true;
+
+        if (musicCurrentTime && backgroundMusic.duration) {
+            const previewTime =
+                (musicProgress.value / 100) * backgroundMusic.duration;
+
+            musicCurrentTime.textContent = formatMusicTime(previewTime);
+        }
+    });
+
+    musicProgress.addEventListener("change", () => {
+        if (Number.isFinite(backgroundMusic.duration)) {
+            backgroundMusic.currentTime =
+                (musicProgress.value / 100) * backgroundMusic.duration;
+        }
+
+        musicIsSeeking = false;
+        updateMusicPlayer();
+    });
+}
+
+
+/* VOLUME / MUDO */
+
+if (musicVolume) {
+    musicVolume.addEventListener("click", () => {
+        if (backgroundMusic.muted) {
+            backgroundMusic.muted = false;
+            backgroundMusic.volume = previousVolume;
+
+            musicVolume.textContent = "♪";
+        } else {
+            previousVolume = backgroundMusic.volume || 1;
+
+            backgroundMusic.muted = true;
+
+            musicVolume.textContent = "×";
+        }
+    });
+}
+
+/* =========================================================
+   A ÚLTIMA CARTA — INTERAÇÃO
+   ========================================================= */
+
+const openFinalLetterButton = $("openFinalLetter");
+const finalLetterModal = $("finalLetterModal");
+const closeFinalLetterButton = $("closeFinalLetter");
+
+let finalLetterOpening = false;
+
+function openFinalLetter() {
+    if (!openFinalLetterButton || !finalLetterModal) return;
+    if (finalLetterOpening) return;
+
+    finalLetterOpening = true;
+
+    openFinalLetterButton.classList.add("opening");
+    openFinalLetterButton.disabled = true;
+
+    setTimeout(() => {
+        finalLetterModal.classList.add("active");
+
+        finalLetterModal.setAttribute("aria-hidden", "false");
+
+        document.body.classList.add("final-letter-open");
+
+        if (closeFinalLetterButton) {
+            closeFinalLetterButton.focus();
+        }
+
+        finalLetterOpening = false;
+
+    }, 750);
+}
+
+function closeFinalLetter() {
+    if (!finalLetterModal) return;
+
+    finalLetterModal.classList.remove("active");
+
+    finalLetterModal.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("final-letter-open");
+
+    setTimeout(() => {
+        if (openFinalLetterButton) {
+            openFinalLetterButton.classList.remove("opening");
+            openFinalLetterButton.disabled = false;
+        }
+    }, 500);
+}
+
+if (openFinalLetterButton) {
+    openFinalLetterButton.addEventListener(
+        "click",
+        openFinalLetter
+    );
+}
+
+if (closeFinalLetterButton) {
+    closeFinalLetterButton.addEventListener(
+        "click",
+        closeFinalLetter
+    );
+}
+
+if (finalLetterModal) {
+    finalLetterModal.addEventListener("click", event => {
+        if (event.target === finalLetterModal) {
+            closeFinalLetter();
+        }
+    });
+}
+
 
 /* =========================================================
    INICIALIZAÇÃO
@@ -897,9 +1183,8 @@ async function initializeApp() {
 
     renderLibrary();
 
+    // Calcula uma única vez: o contador permanece congelado.
     updateLiveCounter();
-
-    setInterval(updateLiveCounter, 1000);
 
     console.info("[Nossa História] Inicialização concluída.");
 }

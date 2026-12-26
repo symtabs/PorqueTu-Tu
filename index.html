@@ -1,19 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PorqueTuÉTu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#160607">
+    <meta name="description" content="Um arquivo de lembranças de algo que um dia existiu.">
+
+    <title>Depois de Nós</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- TEMA VERMELHO -->
 </head>
 
 <body>
 
+<!-- FUNDO -->
 <div class="background">
     <div class="grid"></div>
     <div class="glow"></div>
@@ -25,178 +34,571 @@
 
         <section id="library-screen" class="library-screen">
 
+            <!-- CABEÇALHO -->
             <header class="library-header">
-                <div class="library-eyebrow">UM LUGAR PARA REGISTRAR</div>
-                <h1>Nossa Biblioteca</h1>
-                <p>Que este espaço sirva de conforto pra você sempre que precisar!</p>
+
+                <div class="library-eyebrow">
+                    UM ARQUIVO DO QUE FICOU
+                </div>
+
+                <h1>Depois de Nós</h1>
+
+                <p>
+                    Algumas histórias chegam ao fim.
+                    As lembranças, nem sempre.
+                </p>
+                <br>
+                <p>Este site será deletado no dia 27/12/2026, assim como todo o projeto foi deletado.</p>
 
                 <div class="library-stats">
                     <span id="library-count">0 cartas</span>
                     <span class="stat-separator">·</span>
                     <span id="category-count">0 categorias</span>
                 </div>
+
             </header>
 
-            <!-- PAREDE COM ÁLBUM PENDURADO -->
+            <!-- CONTADOR -->
+            <section class="library-counter">
+
+                <div class="counter-ornament">✧</div>
+
+                <span class="counter-eyebrow">
+                    UM TEMPO QUE NÃO VOLTA
+                </span>
+
+                <h2>Até aquele último instante</h2>
+
+                <div class="timer-grid-final" id="finalTimerGrid">
+
+                    <div class="timer-item-final">
+                        <div class="num" id="f-months">00</div>
+                        <div class="lbl">Meses</div>
+                    </div>
+
+                    <div class="timer-item-final">
+                        <div class="num" id="f-days">00</div>
+                        <div class="lbl">Dias</div>
+                    </div>
+
+                    <div class="timer-item-final">
+                        <div class="num" id="f-hours">00</div>
+                        <div class="lbl">Horas</div>
+                    </div>
+
+                    <div class="timer-item-final">
+                        <div class="num" id="f-minutes">00</div>
+                        <div class="lbl">Minutos</div>
+                    </div>
+
+                    <div class="timer-item-final">
+                        <div class="num" id="f-seconds">00</div>
+                        <div class="lbl">Segundos</div>
+                    </div>
+
+                </div>
+
+                <div class="timer-footer">
+                    17 de dezembro de 2026 · 20:01
+                </div>
+
+                <span class="timer-heart">💔</span>
+
+            </section>
+
+        <!-- ============================================================
+            A ÚLTIMA CARTA
+            ============================================================ -->
+
+        <section class="final-letter-section">
+
+            <span class="final-letter-eyebrow">
+                Se quiser, leia.
+            </span>
+
+            <button
+                class="final-letter-envelope"
+                id="openFinalLetter"
+                type="button"
+                aria-label="Abrir a última carta"
+            >
+
+                <div class="final-envelope">
+
+                    <div class="final-envelope-back"></div>
+
+                    <div class="final-envelope-paper">
+                        <span>PARA VOCÊ</span>
+                    </div>
+
+                    <div class="final-envelope-flap"></div>
+
+                    <div class="final-envelope-front">
+                        <span class="final-envelope-heart">✉</span>
+                    </div>
+
+                </div>
+
+                <span class="final-letter-card-title">
+                    Última carta
+                </span>
+
+                <span class="final-letter-card-hint">
+                    Não, eu não te odeio.
+                </span>
+
+                <span class="final-letter-card-action">
+                    CLIQUE PARA ABRIR
+                </span>
+
+            </button>
+
+        </section>
+
+
+            <!-- ÁLBUM -->
             <div class="library-wall">
+
                 <span class="wall-nail" aria-hidden="true"></span>
 
-                <button class="photo-album" id="openAlbum" type="button">
+                <button
+                    class="photo-album"
+                    id="openAlbum"
+                    type="button"
+                    aria-label="Abrir álbum de fotografias"
+                >
+
                     <span class="album-string" aria-hidden="true"></span>
                     <span class="album-pin" aria-hidden="true"></span>
 
                     <div class="album-cover">
+
                         <div class="album-cover-inner">
-                            <span class="album-heart">♥</span>
-                            <span class="album-small">NOSSAS</span>
+
+                            <span class="album-heart">💔</span>
+
+                            <span class="album-small">
+                                O QUE RESTOU
+                            </span>
+
                             <strong>Memórias</strong>
-                            <span class="album-date">Album de fotos</span>
+
+                            <span class="album-date">
+                                Um capítulo encerrado
+                            </span>
+
                         </div>
+
                     </div>
 
-                    <span class="album-caption">Nosso álbum de fotografias</span>
-                    <span class="album-hint">clique para abrir</span>
+                    <span class="album-caption">
+                        Um álbum de lembranças
+                    </span>
+
+                    <span class="album-hint">
+                        clique para abrir
+                    </span>
+
                 </button>
+
             </div>
 
-            <!-- ESTANTES -->
+            <!-- BIBLIOTECA DE CARTAS -->
             <div class="library-body">
 
                 <div class="library-section-heading">
+
                     <div>
-                        <span class="section-eyebrow">ESTANTE VIRTUAL</span>
-                        <h2>Cartas, livros, frases... tudo! Apenas para você :)</h2>
+
+                        <span class="section-eyebrow">
+                            ARQUIVO DE LEMBRANÇAS
+                        </span>
+
+                        <h2>
+                            Palavras que ficaram pelo caminho.
+                        </h2>
+
                     </div>
-                    <span class="library-decoration">✧</span>
+
+                    <span class="library-decoration">💔</span>
+
                 </div>
 
+                <!-- O JAVASCRIPT CARREGA AS CATEGORIAS AQUI -->
                 <div id="library-categories"></div>
 
                 <div class="library-empty" id="library-empty" hidden>
-                    <span>✧</span>
-                    <p>Ainda não existem páginas por aqui.</p>
+
+                    <span>💔</span>
+
+                    <p>
+                        Não há lembranças registradas por aqui.
+                    </p>
+
                 </div>
 
             </div>
 
-            <!-- CONTADOR -->
-            <section class="library-counter">
-                <div class="counter-ornament">✧</div>
-                <span class="counter-eyebrow">Quanto tempo até hoje?</span>
-                <h2>Nosso Tempo</h2>
-
-                <div class="timer-grid-final" id="finalTimerGrid">
-                    <div class="timer-item-final"><div class="num" id="f-months">00</div><div class="lbl">Meses</div></div>
-                    <div class="timer-item-final"><div class="num" id="f-days">00</div><div class="lbl">Dias</div></div>
-                    <div class="timer-item-final"><div class="num" id="f-hours">00</div><div class="lbl">Horas</div></div>
-                    <div class="timer-item-final"><div class="num" id="f-minutes">00</div><div class="lbl">Minutos</div></div>
-                    <div class="timer-item-final"><div class="num" id="f-seconds">00</div><div class="lbl">Segundos</div></div>
-                </div>
-
-                <div class="timer-footer">te amando cada vez mais</div>
-                <span class="timer-heart">♥</span>
-            </section>
-
-            <footer class="library-footer">be davi for helena <span>♥</span></footer>
+            <!-- RODAPÉ -->
+            <footer class="library-footer">
+                um capítulo que chegou ao fim
+                <span>💔</span>
+            </footer>
 
         </section>
+
     </div>
 </main>
 
+
 <!-- ============================================================
-     LEITOR DE LIVRO — LIVRO 3D EM CSS
+     LEITOR DE CARTAS
      ============================================================ -->
+
 <div class="book-modal" id="bookModal" aria-hidden="true">
 
-    <button class="book-modal-close" id="closeBook" aria-label="Fechar livro">×</button>
+    <button
+        class="book-modal-close"
+        id="closeBook"
+        aria-label="Fechar carta"
+    >
+        ×
+    </button>
 
     <div class="book-stage">
+
         <div class="book" id="bookElement">
 
-            <!-- PÁGINAS -->
+            <!-- PÁGINA -->
             <div class="book-pages">
+
                 <div class="page-inner" id="pageInner">
+
                     <span class="page-category" id="bookCategory"></span>
+
                     <h2 class="page-title" id="bookTitle"></h2>
+
                     <div class="page-divider"></div>
+
                     <p class="page-subtitle" id="bookSubtitle"></p>
+
                     <p class="page-date" id="bookDate"></p>
+
                     <div class="page-text" id="bookContent"></div>
+
                     <div class="page-signature" id="bookSignature"></div>
+
                 </div>
+
             </div>
 
-            <!-- CAPA (gira ao abrir) -->
+            <!-- CAPA -->
             <div class="book-cover" id="bookCover">
 
                 <div class="cover-face cover-front">
+
                     <div class="cover-front-inner">
-                        <span class="cover-top">NOSSA HISTÓRIA</span>
+
+                        <span class="cover-top">
+                            FRAGMENTOS
+                        </span>
+
                         <span class="cover-ornament">✦</span>
+
                         <h3 class="cover-title" id="coverTitle"></h3>
-                        <span class="cover-bottom" id="coverCategory">CARTA</span>
+
+                        <span class="cover-bottom" id="coverCategory">
+                            CARTA
+                        </span>
+
                     </div>
+
                 </div>
 
                 <div class="cover-face cover-back">
-                    <span class="cover-back-mark">♥</span>
-                    <span class="cover-back-text">nossa história</span>
+
+                    <span class="cover-back-mark">💔</span>
+
+                    <span class="cover-back-text">
+                        depois de nós
+                    </span>
+
                 </div>
 
             </div>
 
         </div>
+
     </div>
 
+    <!-- NAVEGAÇÃO DAS CARTAS -->
     <div class="book-navigation">
-        <button id="previousBook" type="button">← Anterior</button>
+
+        <button id="previousBook" type="button">
+            ← Anterior
+        </button>
+
         <span id="bookPosition"></span>
-        <button id="nextBook" type="button">Próxima →</button>
+
+        <button id="nextBook" type="button">
+            Próxima →
+        </button>
+
     </div>
 
 </div>
 
+
 <!-- ============================================================
      ÁLBUM DE FOTOGRAFIAS
      ============================================================ -->
+
 <div class="photo-modal" id="photoModal" aria-hidden="true">
 
-    <button class="photo-close" id="closeAlbum" aria-label="Fechar álbum">×</button>
+    <button
+        class="photo-close"
+        id="closeAlbum"
+        aria-label="Fechar álbum"
+    >
+        ×
+    </button>
 
     <div class="photo-viewer">
 
         <div class="photo-viewer-heading">
-            <span>ÁLBUM DE MEMÓRIAS</span>
-            <h2>Nossos momentos</h2>
+
+            <span>
+                ARQUIVO DE FOTOGRAFIAS
+            </span>
+
+            <h2>
+                O que ficou
+            </h2>
+
         </div>
 
         <div class="photo-stage">
-            <button class="photo-arrow previous" id="previousPhoto" aria-label="Foto anterior">‹</button>
+
+            <button
+                class="photo-arrow previous"
+                id="previousPhoto"
+                aria-label="Foto anterior"
+            >
+                ‹
+            </button>
 
             <figure class="photo-figure">
-                <img id="slideshowImage" src="" alt="">
+
+                <img
+                    id="slideshowImage"
+                    src=""
+                    alt="Fotografia do arquivo de lembranças"
+                >
+
                 <figcaption>
+
                     <span id="photoNumber"></span>
+
                     <p id="photoCaption"></p>
+
                 </figcaption>
+
             </figure>
 
-            <button class="photo-arrow next" id="nextPhoto" aria-label="Próxima foto">›</button>
+            <button
+                class="photo-arrow next"
+                id="nextPhoto"
+                aria-label="Próxima foto"
+            >
+                ›
+            </button>
+
         </div>
 
-        <div class="photo-progress"><div id="photoProgressBar"></div></div>
+        <div class="photo-progress">
+            <div id="photoProgressBar"></div>
+        </div>
 
         <div class="photo-controls">
-            <button id="previousPhotoText">Anterior</button>
-            <span>DESLIZE OU USE AS SETAS</span>
-            <button id="nextPhotoText">Próxima</button>
+
+            <button id="previousPhotoText">
+                Anterior
+            </button>
+
+            <span>
+                DESLIZE OU USE AS SETAS
+            </span>
+
+            <button id="nextPhotoText">
+                Próxima
+            </button>
+
         </div>
 
         <div class="photo-dots" id="photoDots"></div>
 
     </div>
+
 </div>
 
+
+<!-- ============================================================
+     ESCOLHA INICIAL DA MÚSICA
+     ============================================================ -->
+
+<div class="music-intro" id="musicIntro">
+
+    <div class="music-intro-card">
+
+        <span class="music-intro-eyebrow">
+            ANTES DE CONTINUAR
+        </span>
+
+        <div class="music-intro-cover">
+            <img src="data/cover.jpeg" alt="Capa de Deixe Me Ir">
+        </div>
+
+        <h2>Uma última trilha sonora?</h2>
+
+        <p>
+            Você gostaria de ler enquanto ouve uma música?
+        </p>
+
+        <div class="music-intro-track">
+            <strong>Deixe Me Ir</strong>
+            <span>1Kilo</span>
+        </div>
+
+        <div class="music-intro-actions">
+
+            <button id="musicAccept" type="button">
+                <span>♫</span> Sim, quero ouvir
+            </button>
+
+            <button id="musicDecline" type="button">
+                Prefiro o silêncio
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ============================================================
+     PLAYER DE MÚSICA
+     ============================================================ -->
+
+<div class="music-player" id="musicPlayer">
+
+    <audio id="backgroundMusic" preload="metadata">
+        <source src="data/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-player-cover">
+        <img src="data/cover.jpeg" alt="Capa de Deixe Me Ir">
+    </div>
+
+    <div class="music-player-content">
+
+        <div class="music-player-info">
+            <strong>Deixe Me Ir</strong>
+            <span>1Kilo</span>
+        </div>
+
+        <div class="music-player-controls">
+
+            <button
+                id="musicPlayPause"
+                type="button"
+                aria-label="Reproduzir música"
+            >
+                ▶
+            </button>
+
+            <div class="music-progress-container">
+
+                <input
+                    type="range"
+                    id="musicProgress"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Progresso da música"
+                >
+
+                <div class="music-time">
+                    <span id="musicCurrentTime">0:00</span>
+                    <span id="musicDuration">0:00</span>
+                </div>
+
+            </div>
+
+            <button
+                id="musicVolume"
+                type="button"
+                aria-label="Silenciar música"
+            >
+                ♪
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================================================
+     MODAL — A ÚLTIMA CARTA
+     ============================================================ -->
+
+<div class="final-letter-modal" id="finalLetterModal" aria-hidden="true">
+
+    <button
+        class="final-letter-close"
+        id="closeFinalLetter"
+        type="button"
+        aria-label="Fechar carta"
+    >
+        ×
+    </button>
+
+    <div class="final-letter-paper" id="finalLetterPaper">
+
+        <div class="final-paper-content">
+
+            <span class="final-paper-eyebrow">
+                Para helena
+            </span>
+
+            <h2>FIM.</h2>
+
+            <div class="final-paper-divider"></div>
+
+            <div class="final-paper-text" id="finalLetterText">
+Oi, Helena. Eu só queria deixar claro que eu não te odeio, não guardo rancor de você e que os primeiros dias foram extremamente complicados pra mim. Fiquei muito mal. Eu sei que fui eu que terminei, sei que fui eu que escolhi isso, mas, sinceramente, eu mesmo não estava aguentando a minha decisão. Esse site vai ser deletado amanhã, e eu espero, do fundo do meu coração, que você leia esta carta. E, se você ler, dá um jeito de mostrar pra mim, tá bom? Enfim, agora vai começar a carta de verdade kkkkk. Eu tinha muito medo de ser substituído e, por isso, sempre escolhia ser o durão que terminava e fingia não ligar. Era mais fácil agir como se nada me afetasse do que admitir o quanto eu tinha medo de perder você. Mas a verdade é que eu te amava, e amava MUITO. Talvez eu nunca tenha conseguido demonstrar esse amor da maneira que você merecia, talvez eu tenha deixado o meu orgulho falar mais alto em momentos em que deveria simplesmente ter te abraçado e resolvido as coisas. Mas eu te amava. E isso nunca foi mentira. Essa última tentativa (que deu certo kkkkk) não foi no intuito de realmente acabar com tudo, mas, no fim, foi a melhor opção. Eu queria resolver tudo, queria que as coisas fossem diferentes, queria que a gente conseguisse se entender, mas, quando fui ver, já era tarde, tarde demais. E eu cumpri com a minha promessa. Infelizmente, tive que te bloquear de tudo e aceitar que agora você tem um novo rumo, um novo destino e novas pessoas na sua vida. Nos primeiros dias depois de quinta, eu fiquei mal, fiquei bravo, não queria aceitar que tudo tinha acabado. Era estranho pensar que alguém que esteve tão presente na minha vida agora seguiria sem mim. Mas, com o tempo, eu fui entendendo. Eu continuei te acompanhando por outra conta, te desbloqueava pra ver os republicados e, quando vi aquilo, percebi que realmente não tinha mais volta. Mas também percebi que você estava feliz. E, quando finalmente aceitei isso, eu fiquei feliz também. Eu estou bem. Não quero mais voltar, não quero amizade, eu apenas quero que você saiba que eu superei. Não vejo mais suas coisas, conheci pessoas novas também e, hoje, me vejo em um novo destino, sem você. Não digo isso porque você deixou de ser importante, mas porque finalmente entendi que algumas histórias precisam acabar, mesmo quando a gente gostaria que elas durassem muito mais. Todos os dias eu lembro de ti. Lembro do quanto briguei com vc, do quanto não te valorizei, das vezes em que poderia ter sido mais compreensivo, mais paciente e mais amoroso. Mas também lembro de todos os nossos momentos bons. Lembro das risadas, das conversas, das coisas que só nós entendíamos, de como você conseguia transformar um dia comum em algo especial. E saiba que, todos os dias, eu oro por você. Eu quero que você seja feliz. Quero que você conquiste tudo que almejar, que tenha os dois filhinhos que você me prometeu, que tenha o seu apartamento e que tudo na sua vida prospere. Quero que você tenha uma vida bonita, cheia de momentos que te façam perceber o quanto vale a pena estar aqui. Quero que você encontre alguém que te escute, que te compreenda, que saiba cuidar de você e que te faça sentir amada nos dias bons e, principalmente, nos dias ruins. Eu estarei aqui, de longe, te amando em silêncio, pelo resto da minha vida. E não digo isso esperando que você volte, nem esperando que um dia sinta o mesmo por mim. Digo porque, apesar de
+tudo, o amor que senti por você foi real. E sentimentos reais não precisam virar ódio só porque uma história chegou ao fim. Se te ofenderem, eu vou lá pra ameaçar quem for de faca. Se te baterem, eu vou até o inferno pra matar o verme que fizer isso com você. Enfim, você sabe como eu sou kkkkk. Mas, falando sério, eu espero que você nunca precise passar por nada disso. Espero que a vida seja gentil contigo, que as pessoas te respeitem e que você nunca precise se sentir sozinha diante de algo difícil. Eu terminei, sim, mas terminei te amando. Por mais que você não me ame mais, por mais que hoje vc ame outro, isso não apaga o que eu senti, nem diminui a importância que você teve na minha vida. Não existe a possibilidade de voltarmos, e eu já aceitei isso. Mas eu te prometi que iria cuidar de você, independentemente do que acontecesse, e essa promessa nunca foi feita pensando em receber algo em troca. Então, avise sempre, seja lá quem for o seu novo namorado, que, se ele encostar um dedo em vc ou gritar com você, o bagulho vai ficar louco. Enfim, obrigado por tudo. Obrigado por ser quem você foi na minha vida, obrigado por transformar os meus piores dias nos meus melhores dias. Obrigado por cada risada, cada conversa, cada momento que, na época, talvez parecesse pequeno, mas que hoje significa tanto pra mim. Obrigado por ter me dado lembranças que, mesmo depois de tudo, eu ainda consigo recordar com carinho. Eu não me arrependo de ter te amado. Não me arrependo de ter conhecido você, de ter dividido meus dias contigo, de ter feito planos, de ter imaginado um futuro que, por algum tempo, parecia tão certo. Talvez algumas coisas pudessem ter sido diferentes, talvez eu pudesse ter sido melhor em tantos momentos, mas, se existe algo que eu nunca vou negar, é que eu fui feliz com você. E fui feliz de verdade. Eu queria que você soubesse que, mesmo quando eu não soube demonstrar, mesmo quando meu orgulho me fez agir como se não me importasse, mesmo quando eu parecia ser a pessoa mais fria do mundo, existia alguém aqui que te amava profundamente. Alguém que tinha medo de te perder, que queria te proteger, que sonhava com você e que, por mais que tenha errado, nunca deixou de enxergar o quanto você era especial. Hoje, nossos caminhos são outros. Você vai viver coisas que eu não vou acompanhar, conhecer pessoas que eu não vou conhecer e construir uma vida na qual eu não vou estar presente. E tudo bem. Eu finalmente entendi que amar alguém também é aceitar que essa pessoa pode ser feliz em um lugar onde você não está. Mas, se algum dia você lembrar de mim, espero que não se lembre apenas das brigas, dos erros ou do fim. Espero que lembre também daquele garoto que te amava, que ficava feliz com coisas simples, que gostava de conversar contigo e que, por algum tempo, acreditou que vocês poderiam conquistar o mundo juntos. Espero que lembre de nós com carinho, assim como eu vou lembrar. E, se eu pudesse te dizer uma última coisa, sem orgulho, sem medo e sem precisar fingir ser durão, seria que eu te amei muito, Helena. Muito mesmo. Talvez mais do que consegui demonstrar, mais do que consegui cuidar e mais do que você chegou a perceber. Você foi alguém que eu quis ter por perto, alguém com quem eu quis compartilhar a vida, alguém que eu escolhi amar mesmo quando as coisas ficaram difíceis. Eu não vou mais pedir pra ficar, não vou tentar mudar o seu destino e não vou te procurar. Mas isso não significa que tudo o que senti por você deixou de existir. Significa apenas que agora eu vou guardar esse sentimento comigo, junto de tudo que vivemos, e seguir em frente. Talvez um dia eu me lembre de você e não sinta mais saudade. Talvez um dia essas lembranças sejam apenas uma parte distante da minha história. Mas, hoje, eu ainda olho pra tudo que vivemos e penso que, apesar de todas as dificuldades, valeu a pena. Valeu a pena conhecer você. Valeu a pena cada momento bom. Valeu a pena ter amado você. Você tem um lugar no meu coração, pela eternidade. Não porque eu esteja esperando alguma coisa, mas porque existem pessoas que passam pela nossa vida e deixam marcas que o tempo não apaga. E você foi uma delas. Obrigado por tudo, Helena. Por ter sido minha felicidade por tanto tempo, por ter feito parte da minha história e por ter me dado momentos que eu vou levar comigo. Eu espero que você seja feliz. Espero que realize seus sonhos, que construa a vida que sempre quis e que encontre amor em todos os lugares por onde passar. E, mesmo que eu não esteja lá pra ver, mesmo que você nunca mais saiba de mim, mesmo que um dia eu seja apenas uma lembrança distante... Eu vou sempre desejar que você seja feliz. Fica com Deus leninha (e vc tbm tia, eu sei que vcs duas vão ler)
+</div>
+
+            <div class="final-paper-signature">
+                <span>Com carinho,</span>
+                <strong>Davi D.</strong>
+            </div>
+
+            <div class="final-paper-footer">
+                26 DE DEZEMBRO DE 2026
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT ORIGINAL -->
 <script src="js/script.js"></script>
 
 </body>
